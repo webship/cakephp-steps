@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/cakephp-steps",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Cucumber step definitions for CakePHP apps, a pack for webship-js (Playwright and Cucumber): logging in and out with the Authentication plugin, the baked lists, records and forms (pagination, sort links, validation errors, delete with its confirmation), flash messages, the security-token refusal, the error pages in production, and the debug page and debug toolbar in development.",
   "main": "tests/step-definitions/cakephp-helpers.js",
   "files": [
