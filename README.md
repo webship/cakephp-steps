@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/cakephp-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/cakephp-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/cakephp-steps) · [GitHub](https://github.com/webship/cakephp-steps) · [Issues](https://github.com/webship/cakephp-steps/issues) · [Changelog](https://github.com/webship/cakephp-steps/blob/2.0.x/CHANGELOG.md) · [Docs](https://webship.co/docs/webship-js/2.0.x/cakephp-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing CakePHP 5 apps with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js. The pack covers what every app made from the official skeleton shares:
@@ -156,6 +160,16 @@ CUCUMBER_TAGS=@development npx cucumber-js
 SET_ENVIRONMENT=1 SITE_DIR="$PWD/cakephp-site" cakephp-steps/.github/scripts/build-ddev-site.sh   # back to production
 ```
 
+## Install
+
+```bash
+npm install --save-dev webship-js @webship-js/cakephp-steps
+```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-cakephp`](https://webship.co/docs/webship-workspace/1.0.x/plugins/cakephp) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-cakephp#install).
+
 ## Steps
 
 Each step's JSDoc in [`tests/step-definitions/`](tests/step-definitions) gives five ways to write it and what it says
@@ -228,6 +242,17 @@ when it fails.
 - Every form carries a security token; a form without the right one is refused with 403 and its contents are not
   saved.
 - In production, `/` of a new app answers 404: the welcome page shows only while debug is on.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of CakePHP (the build makes them with its own tools).
+
+| User | Role in CakePHP | What they can do |
+| --- | --- | --- |
+| `administrator` | (no roles) | Owns sample articles |
+| `user` | (no roles) | Owns nothing |
+
+Roles as CakePHP documents them: https://book.cakephp.org/5/en/tutorials-and-examples/cms/authentication.html
 
 ## Test users
 
